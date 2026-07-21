@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Apply Leave | Leave Management System</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar-mount"></aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button class="hamburger" id="hamburgerBtn">☰</button>
+          <div>
+            <h1>Apply for Leave</h1>
+            <p class="welcome-sub">Fill in the details below to submit a leave request</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="darkModeBtn" title="Toggle dark mode">🌙</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <form id="applyLeaveForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="employeeName">Employee Name</label>
+              <input type="text" id="employeeName" readonly />
+            </div>
+            <div class="form-group">
+              <label for="employeeIdField">Employee ID</label>
+              <input type="text" id="employeeIdField" readonly />
+            </div>
+            <div class="form-group">
+              <label for="department">Department</label>
+              <input type="text" id="department" readonly />
+            </div>
+            <div class="form-group">
+              <label for="leaveType">Leave Type</label>
+              <select id="leaveType">
+                <option value="">Select leave type</option>
+                <option value="Casual Leave">Casual Leave</option>
+                <option value="Medical Leave">Medical Leave</option>
+              </select>
+              <div class="error-text" id="leaveTypeError"></div>
+            </div>
+            <div class="form-group">
+              <label for="fromDate">Leave From</label>
+              <input type="date" id="fromDate" />
+              <div class="error-text" id="fromDateError"></div>
+            </div>
+            <div class="form-group">
+              <label for="toDate">Leave To</label>
+              <input type="date" id="toDate" />
+              <div class="error-text" id="toDateError"></div>
+            </div>
+            <div class="form-group">
+              <label>Total Days</label>
+              <input type="text" id="totalDays" readonly value="0" />
+            </div>
+            <div class="form-group full">
+              <label for="reason">Reason</label>
+              <textarea id="reason" placeholder="Briefly explain the reason for your leave..."></textarea>
+              <div class="error-text" id="reasonError"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:20px; display:flex; gap:12px;">
+            <button type="submit" class="btn btn-primary">Submit Application</button>
+            <button type="reset" class="btn btn-outline" id="resetBtn">Reset</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+  <div class="spinner-overlay" id="spinner-overlay"><div class="spinner"></div></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/apply.js"></script>
+</body>
+</html>

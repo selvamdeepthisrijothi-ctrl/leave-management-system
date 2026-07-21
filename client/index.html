@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Leave Management System</title>
+<script>
+  // Simple redirect: if logged in go to dashboard, else login page
+  const token = localStorage.getItem("lms_token");
+  const employeeRaw = localStorage.getItem("lms_employee");
+  if (token && employeeRaw) {
+    const employee = JSON.parse(employeeRaw);
+    window.location.href = employee.isAdmin ? "admin.html" : "dashboard.html";
+  } else {
+    window.location.href = "login.html";
+  }
+</script>
+</head>
+<body></body>
+</html>

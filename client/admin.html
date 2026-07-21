@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Panel | Leave Management System</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar-mount"></aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button class="hamburger" id="hamburgerBtn">☰</button>
+          <div>
+            <h1>Admin Dashboard</h1>
+            <p class="welcome-sub" id="adminWelcome">Manage employees and leave requests</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="darkModeBtn" title="Toggle dark mode">🌙</button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="adminStatCards"></div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Leave Requests</h2>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input type="text" id="empSearch" placeholder="Search employee or ID..."
+                   style="padding:10px 14px; border-radius:10px; border:1px solid var(--border); background: var(--bg); color: var(--text-dark);" />
+            <select id="typeFilter" style="padding:10px 14px; border-radius:10px; border:1px solid var(--border); background: var(--bg); color: var(--text-dark);">
+              <option value="">All Types</option>
+              <option value="Casual Leave">Casual Leave</option>
+              <option value="Medical Leave">Medical Leave</option>
+            </select>
+            <select id="statusFilter" style="padding:10px 14px; border-radius:10px; border:1px solid var(--border); background: var(--bg); color: var(--text-dark);">
+              <option value="">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Approved">Approved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>App ID</th>
+                <th>Employee</th>
+                <th>Type</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Days</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminLeavesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>All Employees</h2>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Email</th>
+                <th>Casual Leave</th>
+                <th>Medical Leave</th>
+              </tr>
+            </thead>
+            <tbody id="employeesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Reject confirmation modal handled via confirmDialog() in common.js -->
+
+  <div id="toast-container"></div>
+  <div class="spinner-overlay" id="spinner-overlay"><div class="spinner"></div></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

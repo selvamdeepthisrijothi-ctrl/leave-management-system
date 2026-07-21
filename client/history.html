@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Leave History | Leave Management System</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar-mount"></aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button class="hamburger" id="hamburgerBtn">☰</button>
+          <div>
+            <h1>Leave History</h1>
+            <p class="welcome-sub">All the leaves you've applied for</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="darkModeBtn" title="Toggle dark mode">🌙</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Applications</h2>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input type="text" id="searchInput" placeholder="Search by reason or type..."
+                   style="padding:10px 14px; border-radius:10px; border:1px solid var(--border); background: var(--bg); color: var(--text-dark);" />
+            <button class="btn btn-outline btn-sm" id="printBtn">🖨️ Print</button>
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th data-sort="_id">App ID ↕</th>
+                <th data-sort="leaveType">Leave Type ↕</th>
+                <th data-sort="fromDate">From ↕</th>
+                <th data-sort="toDate">To ↕</th>
+                <th data-sort="numberOfDays">Days ↕</th>
+                <th>Reason</th>
+                <th data-sort="status">Status ↕</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex; justify-content:center; gap:8px; margin-top:18px;" id="pagination"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- View reason modal -->
+  <div class="modal-overlay" id="viewModal">
+    <div class="modal-box">
+      <h3>Leave Reason</h3>
+      <p id="viewModalText"></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="closeViewModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <div class="spinner-overlay" id="spinner-overlay"><div class="spinner"></div></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

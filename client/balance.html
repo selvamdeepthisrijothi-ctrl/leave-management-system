@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Leave Balance | Leave Management System</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar-mount"></aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button class="hamburger" id="hamburgerBtn">☰</button>
+          <div>
+            <h1>Leave Balance</h1>
+            <p class="welcome-sub">Track how much leave you have left</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="darkModeBtn" title="Toggle dark mode">🌙</button>
+        </div>
+      </div>
+
+      <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+        <div class="panel">
+          <div class="panel-header"><h2>☀️ Casual Leave</h2></div>
+          <p class="helper-text">Total: <strong id="clTotal">12</strong> days</p>
+          <div class="progress-track"><div class="progress-fill" id="clProgress" style="width:0%"></div></div>
+          <div style="display:flex; justify-content:space-between; margin-top:12px;">
+            <span class="helper-text">Used: <strong id="clUsed">0</strong></span>
+            <span class="helper-text">Remaining: <strong id="clRemaining">0</strong></span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header"><h2>🏥 Medical Leave</h2></div>
+          <p class="helper-text">Total: <strong id="mlTotal">10</strong> days</p>
+          <div class="progress-track"><div class="progress-fill" id="mlProgress" style="width:0%"></div></div>
+          <div style="display:flex; justify-content:space-between; margin-top:12px;">
+            <span class="helper-text">Used: <strong id="mlUsed">0</strong></span>
+            <span class="helper-text">Remaining: <strong id="mlRemaining">0</strong></span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+  <div class="spinner-overlay" id="spinner-overlay"><div class="spinner"></div></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/balance.js"></script>
+</body>
+</html>

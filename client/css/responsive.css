@@ -1,0 +1,33 @@
+/* ======================================================
+   responsive.css
+   Breakpoints: Desktop (default) / Tablet (<=1024px) / Mobile (<=640px)
+   ====================================================== */
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-hover);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .hamburger { display: flex; align-items: center; justify-content: center; }
+  .main-content { padding: 20px; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .topbar h1 { font-size: 20px; }
+  .card-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-card { padding: 16px; }
+  .stat-card .stat-value { font-size: 22px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .panel { padding: 16px; }
+  .login-card { padding: 28px 20px; }
+  table { min-width: 600px; }
+}
+
+@media (max-width: 400px) {
+  .card-grid { grid-template-columns: 1fr; }
+}
